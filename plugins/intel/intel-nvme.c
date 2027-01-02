@@ -658,7 +658,7 @@ static void show_optane_lat_stats_bucket(struct optane_lat_stats *stats,
 	set_unit_string(buffer, upper_us, fu, end_type);
 	printf("%-*s", COL_WIDTH, buffer);
 
-	printf("%-*lu\n", COL_WIDTH, (unsigned long)stats->data[i]);
+	printf("%-*"PRIu64"\n", COL_WIDTH, (uint64_t)stats->data[i]);
 }
 
 
@@ -941,7 +941,8 @@ static void show_lat_stats_v1000_0(struct optane_lat_stats *stats, int write)
 					     POSINF, i);
 	}
 
-	printf("Average latency since last reset: %lu us\n", (unsigned long)stats->data[8]);
+	printf("Average latency since last reset: %"PRIu64" us\n",
+	       (uint64_t)stats->data[8]);
 
 }
 
