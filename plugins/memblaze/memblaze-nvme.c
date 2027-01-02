@@ -1529,7 +1529,7 @@ static void high_latency_log_v1_print(struct high_latency_log *log, int size)
 
 		// Get the timestamp
 
-		time_t timestamp_ms    = log->v1.entries[i].timestamp;
+		uint64_t timestamp_ms = log->v1.entries[i].timestamp;
 		time_t timestamp_s     = timestamp_ms / 1000;
 		int    time_ms         = timestamp_ms % 1000;
 		char   str_time_s[20]  = {0};
@@ -1630,7 +1630,7 @@ static void performance_stats_v1_print(struct performance_stats *log, int durati
 	for (int i = 0; i < duration; i++) {
 		// Print timestamp
 
-		time_t timestamp_ms = int48_to_long(log->v1.timestamps[i].timestamp);
+		uint64_t timestamp_ms = int48_to_long(log->v1.timestamps[i].timestamp);
 		time_t timestamp_s  = timestamp_ms / 1000;
 		int    time_ms      = timestamp_ms % 1000;
 		char   time_s[32]   = {0};
@@ -1693,7 +1693,7 @@ static void performance_stats_v2_print(struct performance_stats *log, int durati
 	for (int i = 0; i < duration; i++) {
 		// Print timestamp
 
-		time_t timestamp_ms = int48_to_long(log->v2.timestamps[i].timestamp);
+		uint64_t timestamp_ms = int48_to_long(log->v2.timestamps[i].timestamp);
 		time_t timestamp_s  = timestamp_ms / 1000;
 		int    time_ms      = timestamp_ms % 1000;
 		char   time_s[32]   = {0};
