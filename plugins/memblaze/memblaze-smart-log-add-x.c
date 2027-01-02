@@ -9,6 +9,7 @@
 #include <libnvme.h>
 
 #include "ccan/endian/endian.h"
+#include <shared/unaligned-util.h>
 
 #include "argconfig.h"
 #include "global-ctx.h"
@@ -232,7 +233,7 @@ static void smart_log_add_item_12_print(
 		if (ctx->version == 2)
 			printf("throttle status: %d, count: %d\n",
 			       item->raw[0],
-			       le32_to_cpu(*(uint32_t *)&item->raw[1]));
+			       shr_get_unaligned_le32(&item->raw[1]));
 		else
 			printf("%" PRIu64 "\n",
 			       int48_to_long_local(item->raw));
@@ -240,7 +241,7 @@ static void smart_log_add_item_12_print(
 	case 0xeb:
 		printf("throttle status: %d, total throttling time: %d\n",
 		       item->raw[0],
-		       le32_to_cpu(*(uint32_t *)&item->raw[1]));
+		       shr_get_unaligned_le32(&item->raw[1]));
 		break;
 	case 0xec:
 		if (ctx->version == 2) {
@@ -301,7 +302,7 @@ static void smart_log_add_item_10_print(
 	case 0xea:
 		printf("throttle status: %d, count: %d\n",
 		       item->raw[0],
-		       le32_to_cpu(*(uint32_t *)&item->raw[1]));
+		       shr_get_unaligned_le32(&item->raw[1]));
 		break;
 	case 0xe9:
 		printf("without reset: %d, with reset: %d, fail: %d\n",
